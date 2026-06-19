@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>VolleyScout</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">Volleyball court intelligence</p>
+        <h1>VolleyScout</h1>
+      </div>
+      <button class="premium-button" id="premiumButton" type="button">Go Premium</button>
+    </header>
+
+    <main class="app-shell">
+      <section class="search-panel" aria-label="Court search controls">
+        <label for="query">Search area or court</label>
+        <input id="query" type="search" placeholder="Try Da'an, indoor, free">
+
+        <div class="filter-grid">
+          <label>
+            Court type
+            <select id="typeFilter">
+              <option value="all">All</option>
+              <option value="Indoor">Indoor</option>
+              <option value="Outdoor">Outdoor</option>
+              <option value="Beach">Beach</option>
+            </select>
+          </label>
+          <label>
+            Access
+            <select id="accessFilter">
+              <option value="all">All</option>
+              <option value="Reservation">Reservation</option>
+              <option value="Walk-in">Walk-in</option>
+              <option value="Permission">Permission</option>
+            </select>
+          </label>
+        </div>
+
+        <label for="confidenceFilter">Minimum confidence</label>
+        <input id="confidenceFilter" type="range" min="50" max="95" value="65">
+        <output id="confidenceOutput" for="confidenceFilter">65%</output>
+
+        <div class="stats-strip" aria-label="Current search summary">
+          <div>
+            <strong id="courtCount">0</strong>
+            <span>courts</span>
+          </div>
+          <div>
+            <strong id="reservableCount">0</strong>
+            <span>reservable</span>
+          </div>
+          <div>
+            <strong id="avgConfidence">0%</strong>
+            <span>avg. confidence</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="results-panel" aria-label="Court search results">
+        <div class="section-heading">
+          <h2>Nearby courts</h2>
+          <span id="sortLabel">Sorted by distance</span>
+        </div>
+        <div id="courtList" class="court-list"></div>
+      </section>
+
+      <aside class="detail-panel" aria-label="Selected court details">
+        <div id="courtDetail" class="detail-empty">
+          Select a court to inspect reservation details, evidence, and comments.
+        </div>
+      </aside>
+    </main>
+
+    <dialog id="reservationDialog">
+      <form method="dialog">
+        <header>
+          <h2>Reservation request</h2>
+          <button value="cancel" aria-label="Close" class="icon-button">x</button>
+        </header>
+        <p id="reservationCourt"></p>
+        <label>
+          Preferred time
+          <input id="requestTime" type="text" placeholder="Friday 19:00-21:00">
+        </label>
+        <label>
+          Group size
+          <input id="requestSize" type="number" min="2" max="30" value="10">
+        </label>
+        <menu>
+          <button value="cancel" type="submit">Cancel</button>
+          <button value="submit" class="primary" type="submit">Submit request</button>
+        </menu>
+      </form>
+    </dialog>
+
+    <script src="data/courts.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
