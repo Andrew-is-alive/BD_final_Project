@@ -23,6 +23,7 @@ const els = {
 };
 
 function filterCourts() {
+  const q = state.query.trim().toLowerCase();
   return window.COURT_DATA
     .filter((court) => {
       const text = [
